@@ -1,0 +1,76 @@
+{
+    "company": "ACME Corp",
+    "description": "Internal employee support knowledge base covering IT, HR, and office operations.",
+    "entries": [
+        {
+            "id": "KB001",
+            "category": "IT — Account Access",
+            "title": "Password Reset",
+            "content": "To reset your password: (1) Go to the IT portal at portal.acme.com. (2) Click 'Forgot Password'. (3) Enter your company email address. (4) Check your inbox for a reset link — it expires in 30 minutes. If you don't receive it within 5 minutes, check your spam folder or contact IT at it@acme.com or ext. 4000.",
+            "tags": ["password", "login", "access", "reset", "account", "locked"]
+        },
+        {
+            "id": "KB002",
+            "category": "IT — Remote Access",
+            "title": "VPN Setup and Troubleshooting",
+            "content": "To connect to the company VPN: (1) Download the VPN client from portal.acme.com/vpn. (2) Use your company email and password to log in. (3) Select the 'ACME-Corp-Main' server. If the connection drops, restart the client and try again. For persistent issues, check that your local firewall isn't blocking UDP 1194. Contact IT at it@acme.com if problems continue.",
+            "tags": ["vpn", "remote", "work from home", "network", "connection", "tunnel"]
+        },
+        {
+            "id": "KB003",
+            "category": "IT — Software",
+            "title": "Requesting Software Installation",
+            "content": "Employees may not install software directly on company devices. To request a software installation: (1) Submit a ticket at helpdesk.acme.com with the software name and business justification. (2) Your manager must approve the request via email. (3) IT will review licensing and security within 2 business days. Approved software is typically installed within 1 business day after approval.",
+            "tags": ["software", "install", "application", "tool", "request", "approval"]
+        },
+        {
+            "id": "KB004",
+            "category": "HR — Leave",
+            "title": "Annual Leave Policy",
+            "content": "Full-time employees accrue 20 days of annual leave per year (prorated for part-time). Leave must be requested via the HR portal at hr.acme.com at least 5 business days in advance except in emergencies. A maximum of 5 days may be carried over into the next calendar year. Unused leave beyond the carry-over limit is forfeited. Contact hr@acme.com for exceptions.",
+            "tags": ["leave", "vacation", "annual", "time off", "holiday", "pto", "days off"]
+        },
+        {
+            "id": "KB005",
+            "category": "HR — Leave",
+            "title": "Sick Leave Policy",
+            "content": "Employees are entitled to 10 days of paid sick leave per year. Sick days do not roll over. For absences of 3 or more consecutive days, a medical certificate is required on return. Notify your manager and log the absence in the HR portal (hr.acme.com) by 9:00 AM on each sick day. Contact hr@acme.com for long-term illness accommodations.",
+            "tags": ["sick", "sick leave", "medical", "absence", "illness", "health", "certificate"]
+        },
+        {
+            "id": "KB006",
+            "category": "Finance — Expenses",
+            "title": "Expense Reimbursement Process",
+            "content": "To claim a business expense: (1) Keep original receipts for all purchases. (2) Submit an expense report via the finance portal at finance.acme.com within 30 days of the expense. (3) Attach scanned receipts or photos. (4) Your manager approves the claim. (5) Approved reimbursements are processed in the next payroll cycle. Meals are reimbursed up to $50/day; travel accommodation up to $200/night. Contact finance@acme.com for policy exceptions.",
+            "tags": ["expense", "reimbursement", "receipt", "claim", "travel", "meal", "finance"]
+        },
+        {
+            "id": "KB007",
+            "category": "IT — Equipment",
+            "title": "Laptop Replacement or Repair",
+            "content": "If your laptop is malfunctioning: (1) Submit a ticket at helpdesk.acme.com with a description of the issue and your asset tag (found on a sticker under the laptop). (2) IT will diagnose remotely first. (3) If a physical repair or swap is needed, IT will arrange a loaner device within 1 business day. For accidental damage, an incident report must be filed within 24 hours at helpdesk.acme.com/incident.",
+            "tags": ["laptop", "hardware", "repair", "broken", "equipment", "device", "computer"]
+        },
+        {
+            "id": "KB008",
+            "category": "Office — Facilities",
+            "title": "Meeting Room Booking",
+            "content": "Meeting rooms can be booked via the company calendar at calendar.acme.com. Select 'New Meeting', add the room as a guest (rooms appear as 'Room — [Name]'), and send the invite. Rooms may be booked up to 4 weeks in advance. If a booked room is empty 15 minutes after the start time, it is automatically released. For recurring bookings or all-day events, contact facilities@acme.com.",
+            "tags": ["meeting", "room", "book", "calendar", "conference", "reserve", "schedule"]
+        },
+        {
+            "id": "KB009",
+            "category": "HR — Onboarding",
+            "title": "New Employee Onboarding Checklist",
+            "content": "New employees should complete the following in their first week: (1) Collect laptop and access badge from reception on Day 1. (2) Activate your company email account (setup link sent to personal email). (3) Complete mandatory compliance training at learn.acme.com (must be done within 5 business days). (4) Set up VPN (see KB002). (5) Book a 1:1 with your manager within the first week. Reach out to hr@acme.com with any onboarding questions.",
+            "tags": ["onboarding", "new hire", "first day", "checklist", "start", "join", "training"]
+        },
+        {
+            "id": "KB010",
+            "category": "Finance — Payroll",
+            "title": "Payroll Schedule and Payslips",
+            "content": "Salaries are paid on the last business day of each month via direct bank transfer. Payslips are available digitally on the HR portal at hr.acme.com under 'My Pay'. If you notice a discrepancy in your payslip, contact finance@acme.com within 5 business days of receiving it. Bank account changes must be submitted to finance@acme.com at least 10 business days before the end of the month to take effect in that cycle.",
+            "tags": ["payroll", "salary", "payslip", "pay", "bank", "wages", "payment"]
+        }
+    ]
+}
