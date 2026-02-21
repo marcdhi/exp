@@ -12,11 +12,14 @@ Design notes:
     - `InMemorySaver` keeps conversation history in memory keyed by `thread_id`.
       Each unique thread_id is an independent conversation session.
     - `ToolStrategy(AgentResponse)` instructs the agent to always return a JSON
-      object matching the `AgentResponse` dataclass instead of free-form text.
+      object matching the `AgentResponse` Pydantic model instead of free-form text.
       This is the key mechanism that makes output machine-readable.
+    - Pydantic is used instead of dataclasses for `AgentResponse` because it gives
+      us field-level validation, JSON schema generation, and better compatibility
+      with LangChain's structured output tooling out of the box.
 """
 
-from dataclasses import dataclass
+from pydantic import BaseModel, Field
 
 from langchain.agents import create_agent
 from langchain.agents.structured_output import ToolStrategy
@@ -27,25 +30,32 @@ from .prompts import SYSTEM_PROMPT
 from .tools import load_knowledge_base, make_kb_search_tool
 
 
-@dataclass
-class AgentResponse:
+class AgentResponse(BaseModel):
     """
     Structured JSON response returned by the agent after each conversation turn.
 
-    Using a dataclass (instead of free-form text) means callers can access
-    individual fields programmatically — no string parsing required.
+    Using Pydantic (instead of free-form text) means callers can access
+    individual fields programmatically — no string parsing required. Pydantic
+    also gives us automatic JSON schema generation, which ToolStrategy uses to
+    instruct the LLM on the exact shape it must return.
 
     Fields:
         answer           - The agent's direct answer to the user's question.
         sources          - Comma-separated KB entry IDs that were referenced
-                           (e.g. "KB001, KB003"). None if no KB entries were used.
+                           (e.g. "P001, P003"). None if no KB entries were used.
         needs_escalation - True when the agent couldn't fully answer from the KB
                            and the user should contact a human for follow-up.
     """
 
-    answer: str
-    sources: str | None = None
-    needs_escalation: bool = False
+    answer: str = Field(description="The agent's direct answer to the user's question.")
+    sources: str | None = Field(
+        default=None,
+        description="Comma-separated KB entry IDs referenced (e.g. 'P001, P003'). None if none used.",
+    )
+    needs_escalation: bool = Field(
+        default=False,
+        description="True if the KB did not have enough info and a human should follow up.",
+    )
 
 
 def create_kb_agent(kb_path: str):
@@ -106,7 +116,7 @@ def run_agent(agent, message: str, thread_id: str) -> AgentResponse:
         thread_id: Unique identifier for this conversation session.
 
     Returns:
-        An `AgentResponse` dataclass instance with `answer`, `sources`, and
+        An `AgentResponse` Pydantic model instance with `answer`, `sources`, and
         `needs_escalation` fields populated by the model.
     """
     config = {"configurable": {"thread_id": thread_id}}

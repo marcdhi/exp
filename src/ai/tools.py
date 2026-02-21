@@ -12,11 +12,11 @@ Expected knowledge_base.json structure:
         "description": "...",
         "entries": [
             {
-                "id": "KB001",
-                "category": "IT",
-                "title": "Password Reset",
-                "content": "Step-by-step instructions...",
-                "tags": ["password", "login", "access"]
+                "id": "P001",
+                "name": "CloudSync Pro",
+                "category": "Software — Cloud Storage",
+                "description": "...",
+                "tags": ["cloud", "sync", ...]
             },
             ...
         ]
@@ -83,8 +83,9 @@ def make_kb_search_tool(kb: dict):
     def search_knowledge_base(query: str) -> str:
         """
         Search the company's internal knowledge base for entries relevant to
-        the query. Use this tool whenever the user asks a question that could
-        be answered from internal documentation, policies, or procedures.
+        the query. Use this tool whenever the user provides a product name or
+        asks about a product — search for it to get the full context before
+        generating any output.
         Returns up to 3 matching entries formatted as plain text.
         """
         if not entries:
@@ -93,13 +94,12 @@ def make_kb_search_tool(kb: dict):
         query_words = set(query.lower().split())
 
         # Score each entry by how many query words appear in its searchable text.
-        # This is intentionally simple — good enough for demos without requiring
-        # an embedding model or vector store.
+        # Simple keyword scoring — no embedding model needed for a demo.
         scored: list[tuple[int, dict]] = []
         for entry in entries:
             searchable = " ".join([
-                entry.get("title", ""),
-                entry.get("content", ""),
+                entry.get("name", ""),
+                entry.get("description", ""),
                 entry.get("category", ""),
                 " ".join(entry.get("tags", [])),
             ]).lower()
@@ -118,8 +118,9 @@ def make_kb_search_tool(kb: dict):
         parts = []
         for entry in top_entries:
             parts.append(
-                f"[{entry['id']}] {entry['title']} — Category: {entry['category']}\n"
-                f"{entry['content']}"
+                f"[{entry['id']}] {entry['name']} — Category: {entry['category']}\n"
+                f"Description: {entry['description']}\n"
+                f"Tags: {', '.join(entry.get('tags', []))}"
             )
 
         return "\n\n---\n\n".join(parts)
